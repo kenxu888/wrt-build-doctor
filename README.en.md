@@ -8,7 +8,7 @@
 
 Find likely causes in OpenWrt and ImmortalWrt build logs, audit and compare `.config` files before flashing, and prepare a redacted summary when you need help.
 
-**[Diagnose a log](https://<your-username>.github.io/wrt-build-doctor/#log) · [Audit a config](https://<your-username>.github.io/wrt-build-doctor/#audit) · [Compare configs](https://<your-username>.github.io/wrt-build-doctor/#diff)**
+**[Diagnose a log](https://kenxu888.github.io/wrt-build-doctor/#log) · [Audit a config](https://kenxu888.github.io/wrt-build-doctor/#audit) · [Compare configs](https://kenxu888.github.io/wrt-build-doctor/#diff)**
 
 When the last line says `make: *** ... Error 2`, look for the evidence above it. For example, `No space left on device` points to storage or inodes on the build host. An `image is too big` message points to the device partition limit. Both can appear during packaging and call for different fixes.
 
@@ -27,7 +27,7 @@ All four interfaces share the same rules and have zero third-party runtime depen
 
 Open a GitHub Pages link above and select a built-in sample. Use `#log` to see matching lines, failed packages and fixes, `#audit` for a health score and `#diff` for changes. For example, `y` to `m` means a built-in package became a module. Search affects visible rows only. Category filters also apply to exports.
 
-Before publishing, replace `<your-username>` in the links and examples with the repository owner. Under **Settings → Pages → Build and deployment**, select **GitHub Actions**. The [Pages workflow](./.github/workflows/pages.yml) runs on pushes to `main` and supports manual deployment.
+If you fork this repository and want to host your own copy on GitHub Pages, select **GitHub Actions** under **Settings → Pages → Build and deployment**. The [Pages workflow](./.github/workflows/pages.yml) runs on pushes to `main` and supports manual deployment.
 
 For local use, run these commands at the repository root with Node.js 22.12+ on 22.x or 20.19+ on 20.x.
 
@@ -41,7 +41,7 @@ Visit the [local preview](http://127.0.0.1:4173/#log) or open the built `apps/we
 
 ### 2. Add one GitHub Action
 
-In an existing build job, add `uses: <your-username>/wrt-build-doctor@main` after compilation and supply inputs under `with`. The bundled Action needs no npm installation in the firmware job. Pin a reviewed commit for production.
+In an existing build job, add `uses: kenxu888/wrt-build-doctor@main` after compilation and supply inputs under `with`. The bundled Action needs no npm installation in the firmware job. Pin a reviewed commit for production.
 
 This complete workflow assumes a `firmware.config` for OpenWrt 24.10 at the repository root. Save it as `.github/workflows/firmware.yml` and run it manually. It compares your original configuration with the result of `make defconfig` and sends compiler output to a local file. If compilation fails, the diagnostic step still runs when the config exists and the job has not been cancelled. The build failure is preserved.
 
@@ -83,7 +83,7 @@ jobs:
       - name: Diagnose, audit and compare
         id: doctor
         if: ${{ !cancelled() && hashFiles('openwrt/.config') != '' }}
-        uses: <your-username>/wrt-build-doctor@main
+        uses: kenxu888/wrt-build-doctor@main
         with:
           log-file: build.log
           allow-missing-log: "true"

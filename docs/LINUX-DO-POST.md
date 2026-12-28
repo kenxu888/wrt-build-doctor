@@ -6,7 +6,7 @@ LINUX DO 的佬友们好。云编译跑了几个小时，最后一屏全是 `mak
 
 整个工具**零第三方运行时依赖**。这版 GitHub Action 打包成了约 **77 KiB** 的单文件，云编译时不用再装 npm 包。体验页是纯前端，HTML、CSS 和 JavaScript 分别用 Gzip 压缩后合计约 **37 KiB**。
 
-**[在线试用](https://<your-username>.github.io/wrt-build-doctor/#log) · [GitHub 仓库](https://github.com/<your-username>/wrt-build-doctor)**
+**[在线试用](https://kenxu888.github.io/wrt-build-doctor/#log) · [GitHub 仓库](https://github.com/kenxu888/wrt-build-doctor)**
 
 ## 先拿两行日志试试
 
@@ -21,8 +21,8 @@ image is too big
 
 现在有 18 条编译日志规则，命中后能看到行号、上下文和建议。还有两个我觉得在升级固件时很实用的入口。
 
-- [配置体检](https://<your-username>.github.io/wrt-build-doctor/#audit) 有 8 条检查。比如只给根分区留了 32 MB，却又选了内置 `dockerd`，会提醒你核对容量。
-- [配置对比](https://<your-username>.github.io/wrt-build-doctor/#diff) 里点「演示升级对比」，能看到哪些包从 `y` 变成了 `m`，以及根分区大小改了多少。
+- [配置体检](https://kenxu888.github.io/wrt-build-doctor/#audit) 有 8 条检查。比如只给根分区留了 32 MB，却又选了内置 `dockerd`，会提醒你核对容量。
+- [配置对比](https://kenxu888.github.io/wrt-build-doctor/#diff) 里点「演示升级对比」，能看到哪些包从 `y` 变成了 `m`，以及根分区大小改了多少。
 
 网页在浏览器里本地分析，日志和配置不会上传。也可以把构建后的 `apps/web/dist` 整个目录带走，离线打开。
 
@@ -33,7 +33,7 @@ image is too big
 ```yaml
 - name: Diagnose OpenWrt build
   if: ${{ !cancelled() }}
-  uses: <your-username>/wrt-build-doctor@main
+  uses: kenxu888/wrt-build-doctor@main
   with:
     log-file: build.log
     allow-missing-log: "true"
@@ -59,6 +59,6 @@ node packages/cli/dist/bin.js redact build.log --summary -o clean.log
 
 ## 想请佬友们帮忙补几个漏网的报错
 
-规则靠日志线索判断，遇到新工具链、冷门包，难免漏报或猜错。欢迎在评论里贴几行**手动复核过的脱敏报错**，或者[提一条新规则](https://github.com/<your-username>/wrt-build-doctor/issues/new?template=new-rule.yml)。带上分支、目标平台、第一条有用的报错和最后怎么修好的就够了。相似但不该命中的例子也很有用。
+规则靠日志线索判断，遇到新工具链、冷门包，难免漏报或猜错。欢迎在评论里贴几行**手动复核过的脱敏报错**，或者[提一条新规则](https://github.com/kenxu888/wrt-build-doctor/issues/new?template=new-rule.yml)。带上分支、目标平台、第一条有用的报错和最后怎么修好的就够了。相似但不该命中的例子也很有用。
 
 你最近一次编译失败，真正有用的那行提示藏在哪里？

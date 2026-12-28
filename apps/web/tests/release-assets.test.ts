@@ -92,7 +92,7 @@ describe("release documentation", () => {
     expect(blocks(zh!)).toEqual(blocks(en!));
     expect(zh).toMatch(/^```powershell\n[^\n]+ \| node packages\/cli\/dist\/bin\.js diagnose - --redact\n```/m);
     expect(zh).toContain("npm run preview -w @wrt-build-doctor/web");
-    const step = zh!.split("uses: <your-username>/wrt-build-doctor@main\n")[1]!.split("\n```")[0]!;
+    const step = zh!.split("uses: kenxu888/wrt-build-doctor@main\n")[1]!.split("\n```")[0]!;
     const inputs = [...step.matchAll(/^ +([a-z-]+): +\S/gm)].map(match => match[1]);
     expect(inputs).toEqual(expect.arrayContaining([
       "log-file", "allow-missing-log", "forum-summary", "config-file", "before-config", "after-config"
@@ -112,8 +112,8 @@ describe("release documentation", () => {
     expect(form).toMatch(/body:\n  - type: markdown[\s\S]*脱敏[\s\S]*- type: textarea/);
     expect(form).toMatch(/- type: checkboxes[\s\S]*required: true/);
     const post = read("docs/LINUX-DO-POST.md");
-    expect(post).toContain("https://<your-username>.github.io/wrt-build-doctor/");
-    expect(post).toContain("uses: <your-username>/wrt-build-doctor@");
+    expect(post).toContain("https://kenxu888.github.io/wrt-build-doctor/");
+    expect(post).toContain("uses: kenxu888/wrt-build-doctor@");
     expect(post).toContain("脱敏");
     expect(examples(post).sort()).toEqual([...commands].sort());
   });

@@ -4,6 +4,14 @@
   "private": true,
   "description": "OpenWrt / ImmortalWrt cloud build log diagnostics, .config diff & redaction toolkit (CLI, GitHub Action & Web)",
   "license": "MIT",
+  "homepage": "https://kenxu888.github.io/wrt-build-doctor/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kenxu888/wrt-build-doctor.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kenxu888/wrt-build-doctor/issues"
+  },
   "type": "module",
   "workspaces": [
     "packages/*",

@@ -8,7 +8,7 @@
 
 从 OpenWrt / ImmortalWrt 编译日志中定位可能的失败原因，在刷机前体检和对比 `.config`，在求助前生成脱敏摘要。
 
-**[诊断日志](https://<your-username>.github.io/wrt-build-doctor/#log) · [体检配置](https://<your-username>.github.io/wrt-build-doctor/#audit) · [对比配置](https://<your-username>.github.io/wrt-build-doctor/#diff)**
+**[诊断日志](https://kenxu888.github.io/wrt-build-doctor/#log) · [体检配置](https://kenxu888.github.io/wrt-build-doctor/#audit) · [对比配置](https://kenxu888.github.io/wrt-build-doctor/#diff)**
 
 看到最后一行 `make: *** ... Error 2` 时，先看它前面的证据。比如，`No space left on device` 提示检查构建机的磁盘与 inode，`image is too big` 则提示核对设备的分区上限。两种情况都可能在打包时出现，排查方向完全不同。
 
@@ -27,7 +27,7 @@
 
 打开上方 GitHub Pages 链接，先点内置样例。用 `#log` 查看命中行、失败包和修复建议，用 `#audit` 查看健康分，用 `#diff` 比较改动。例如 `y` 变为 `m` 表示由内置改为模块。搜索只影响屏幕上的行，分类筛选也会影响导出。
 
-发布前将链接和示例里的 `<your-username>` 替换为仓库所有者，在 **Settings → Pages → Build and deployment** 选择 **GitHub Actions**。[Pages 工作流](./.github/workflows/pages.yml) 随 `main` 推送运行，也支持手动部署。
+如果你 Fork 本仓库并希望自建托管页，在 **Settings → Pages → Build and deployment** 选择 **GitHub Actions**。[Pages 工作流](./.github/workflows/pages.yml) 随 `main` 推送运行，也支持手动部署。
 
 本地使用 Node.js 22.12+（22.x）或 20.19+（20.x），在仓库根目录执行以下命令。
 
@@ -41,7 +41,7 @@ npm run preview -w @wrt-build-doctor/web
 
 ### 2. GitHub Actions 一行接入
 
-已有云编译任务可直接在编译步骤后加 `uses: <your-username>/wrt-build-doctor@main`，用 `with` 指定输入。Action 已打包，无需在固件任务里安装 npm 依赖。生产环境建议固定到审核过的提交。
+已有云编译任务可直接在编译步骤后加 `uses: kenxu888/wrt-build-doctor@main`，用 `with` 指定输入。Action 已打包，无需在固件任务里安装 npm 依赖。生产环境建议固定到审核过的提交。
 
 以下完整示例假设你的仓库根目录有一份适用于 OpenWrt 24.10 的 `firmware.config`。保存为 `.github/workflows/firmware.yml` 并手动触发。它比较原始配置和 `make defconfig` 展开后的结果，构建日志只写到文件。即使编译失败，只要配置已生成且任务未取消，诊断步骤仍会运行，原有失败状态会保留。
 
@@ -83,7 +83,7 @@ jobs:
       - name: Diagnose, audit and compare
         id: doctor
         if: ${{ !cancelled() && hashFiles('openwrt/.config') != '' }}
-        uses: <your-username>/wrt-build-doctor@main
+        uses: kenxu888/wrt-build-doctor@main
         with:
           log-file: build.log
           allow-missing-log: "true"
