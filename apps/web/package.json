@@ -1,0 +1,17 @@
+{
+  "name": "@wrt-build-doctor/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zero-backend static web playground for OpenWrt / ImmortalWrt build log diagnosis, .config audit, and diff (GitHub Pages ready)",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@wrt-build-doctor/core": "0.1.0"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/preview.mjs",
+    "test": "vitest run --configLoader native"
+  }
+}
