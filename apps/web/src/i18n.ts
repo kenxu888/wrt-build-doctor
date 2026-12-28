@@ -1,0 +1,88 @@
+import type { ConfigCategory, Locale } from "@wrt-build-doctor/core";
+
+const zh = {
+  subtitle: "OpenWrt / ImmortalWrt 云编译日志诊断与 .config 体检对比工具",
+  privacy: "纯浏览器本地运行 · 零上传", light: "切换至浅色", dark: "切换至深色",
+  language: "语言", tools: "工具", log: "日志诊断", audit: ".config 体检", diff: ".config 对比",
+  logInput: "编译日志", auditInput: "固件配置", before: "变更前", after: "变更后",
+  logHint: "在这里粘贴编译日志…", configHint: "在这里粘贴 .config 内容…",
+  dropLog: "拖入 .log、.txt 或无后缀日志", dropConfig: "拖入 .config 文件",
+  pick: "选择文件", clear: "清空", samples: "试用示例", context: "上下文行数",
+  patch: "补丁冲突 + 递归噪声", header: "缺少头文件", image: "固件分区超限", disk: "磁盘空间不足",
+  conflict: "冲突与小分区问题", healthy: "健康精简配置", upgrade: "演示升级对比", swap: "交换左右",
+  redact: "启用脱敏", diagnose: "诊断日志", inspect: "体检配置", compare: "对比配置",
+  tooLarge: "输入超过 15 MB，请截取相关片段后重试。", readError: "文件读取失败，请重试或粘贴文本。",
+  reading: "正在读取文件…", running: "正在分析…", invalid: "无法处理这段内容，请检查文件或缩短输入。",
+  result: "诊断结果", auditResult: "体检报告", diffResult: "对比结果",
+  readyLog: "等待编译日志", readyAudit: "等待固件配置", readyDiff: "等待两份配置",
+  emptyLog: "粘贴日志、拖入文件或选择示例，即可定位构建问题。",
+  emptyAudit: "导入 .config 或选择示例，查看健康分和修复建议。",
+  emptyDiff: "分别导入变更前后的 .config，或载入演示升级对比。",
+  failed: "构建失败", succeeded: "构建成功", unknown: "状态未知",
+  lines: "日志行数", issues: "诊断项", redactions: "脱敏次数", jobs: "并行数",
+  primary: "首要根因", confidence: "置信度", line: "行号", hits: "命中次数", fixes: "修复清单",
+  affected: "受影响软件包", secondary: "其他诊断", noFailure: "没有检测到构建错误。",
+  noSignal: "未识别出明确的构建结果，请提供包含编译结束信息的日志。",
+  forum: "复制 L 站 / 社区脱敏求助帖", summary: "复制 GitHub Summary Markdown", json: "下载 JSON 报告",
+  copied: "已复制", manual: "请手动复制下方文本", close: "关闭",
+  score: "健康分", platform: "目标平台", packages: "软件包", builtIn: "全部内置",
+  luciApps: "LuCI 应用", luciThemes: "主题", luciI18n: "语言包", kmods: "kmod",
+  otherPackages: "其他包", modularPackages: "模块 (=m)", packageSearch: "搜索包名",
+  findings: "体检发现", clean: "未发现配置问题。", error: "错误", warning: "警告", info: "提示",
+  copyAudit: "复制 Markdown 体检报告", copyDiff: "复制 Markdown Diff 报告",
+  targetChanged: "目标平台发生变化", total: "变更总数", added: "新增", removed: "移除",
+  changed: "值变更", "mode-changed": "模式切换", packageDelta: "软件包变化",
+  addedPackages: "新增包", removedPackages: "移除包", toModule: "改为模块", toBuiltIn: "改为内置",
+  unset: "区分未设置与缺失", unsetValue: "未设置", missing: "缺失", all: "全选", none: "清除",
+  search: "搜索配置键或包名", category: "分类", key: "配置键", change: "变更类型",
+  categories: {
+    target: "目标", image: "镜像", luci: "LuCI", kmod: "内核模块", package: "软件包",
+    kernel: "内核", toolchain: "工具链", feed: "软件源", other: "其他"
+  } satisfies Record<ConfigCategory, string>,
+  expand: "展开全部", showing: "已显示", matches: "匹配", noMatch: "没有匹配的结果。", same: "两份配置没有差异。"
+};
+
+const en: typeof zh = {
+  subtitle: "OpenWrt / ImmortalWrt build log diagnostics, .config audits and comparisons",
+  privacy: "100% Client-Side · No Upload", light: "Switch to light mode", dark: "Switch to dark mode",
+  language: "Language", tools: "Tools", log: "Build Log Doctor", audit: "Config Audit", diff: "Config Diff",
+  logInput: "Build log", auditInput: "Firmware configuration", before: "Before", after: "After",
+  logHint: "Paste your build log here…", configHint: "Paste .config contents here…",
+  dropLog: "Drop a .log, .txt or extensionless log", dropConfig: "Drop a .config file",
+  pick: "Choose file", clear: "Clear", samples: "Try a sample", context: "Context lines",
+  patch: "Patch conflict + make noise", header: "Missing header", image: "Oversized image", disk: "Disk full",
+  conflict: "Conflicts and small partition", healthy: "Lean and healthy", upgrade: "Try an upgrade", swap: "Swap sides",
+  redact: "Redact log", diagnose: "Diagnose log", inspect: "Audit config", compare: "Compare configs",
+  tooLarge: "Input exceeds 15 MB. Try a shorter excerpt.", readError: "Could not read this file. Retry or paste text.",
+  reading: "Reading file…", running: "Analyzing…", invalid: "Could not process this input. Check the file or try a shorter excerpt.",
+  result: "Diagnosis", auditResult: "Audit report", diffResult: "Comparison",
+  readyLog: "Waiting for a build log", readyAudit: "Waiting for a config", readyDiff: "Waiting for two configs",
+  emptyLog: "Paste a log, drop a file or try a sample to identify build issues.",
+  emptyAudit: "Load a .config or try a sample to see the health score and suggested fixes.",
+  emptyDiff: "Load the before and after .config files or try the sample upgrade.",
+  failed: "Build failed", succeeded: "Build succeeded", unknown: "Unknown status",
+  lines: "Log lines", issues: "Issues", redactions: "Redactions", jobs: "Jobs",
+  primary: "Primary cause", confidence: "Confidence", line: "Line", hits: "Hits", fixes: "Fix checklist",
+  affected: "Affected packages", secondary: "Other issues", noFailure: "No build errors detected.",
+  noSignal: "No clear build result found. Include the end of the build log.",
+  forum: "Copy redacted forum post", summary: "Copy GitHub Summary Markdown", json: "Download JSON report",
+  copied: "Copied", manual: "Copy the text below manually", close: "Close",
+  score: "Health score", platform: "Target platform", packages: "Packages", builtIn: "All built-in",
+  luciApps: "LuCI apps", luciThemes: "Themes", luciI18n: "Translations", kmods: "kmod",
+  otherPackages: "Other packages", modularPackages: "Modules (=m)", packageSearch: "Search package names",
+  findings: "Findings", clean: "No configuration issues found.", error: "Error", warning: "Warning", info: "Info",
+  copyAudit: "Copy Markdown audit report", copyDiff: "Copy Markdown diff report",
+  targetChanged: "Target platform changed", total: "Total changes", added: "Added", removed: "Removed",
+  changed: "Value changed", "mode-changed": "Mode changed", packageDelta: "Package changes",
+  addedPackages: "Added packages", removedPackages: "Removed packages", toModule: "To module", toBuiltIn: "To built-in",
+  unset: "Distinguish unset from missing", unsetValue: "Unset", missing: "Missing", all: "Select all", none: "Clear",
+  search: "Search config keys or package names", category: "Category", key: "Config key", change: "Change type",
+  categories: {
+    target: "Target", image: "Image", luci: "LuCI", kmod: "Kernel module", package: "Package",
+    kernel: "Kernel", toolchain: "Toolchain", feed: "Feed", other: "Other"
+  },
+  expand: "Show all", showing: "Showing", matches: "Matches", noMatch: "No matching results.", same: "No differences found."
+};
+
+export type Messages = typeof zh;
+export const messages: Record<Locale, Messages> = { "zh-CN": zh, "en-US": en };
