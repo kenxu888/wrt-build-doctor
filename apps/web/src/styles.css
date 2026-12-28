@@ -287,13 +287,18 @@ progress::-moz-progress-bar { background: var(--rating); }
 .suggestion .icon { color: var(--green); }
 .deltas { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .categories button { font-family: var(--mono); border-radius: 22px; min-height: 32px; }
+#diff-table { min-width: 0; }
 #diff-table > .row { color: var(--muted); padding-bottom: 12px; font-size: 13px; }
-.scroll { overflow: auto; border: 1px solid var(--line); border-radius: 9px; max-height: 70vh; }
-table { border-collapse: collapse; width: 100%; min-width: 640px; table-layout: fixed; text-align: left; font-size: 13px; }
+.scroll { max-width: 100%; overflow: auto; border: 1px solid var(--line); border-radius: 9px; max-height: 70vh; }
+/* Let long keys widen the scrollable table while values can still wrap. */
+table { border-collapse: collapse; width: 100%; min-width: 820px; table-layout: auto; text-align: left; font-size: 13px; }
 td, th { padding: 11px; }
 th { background: var(--well); position: sticky; top: 0; }
-th:first-child, th:nth-child(3) { width: 15%; }
-th:nth-child(2) { width: 32%; }
+th:first-child { width: 13%; }
+th:nth-child(2) { width: 34%; }
+td:nth-child(2) code { white-space: nowrap; overflow-wrap: normal; }
+th:nth-child(3), td:nth-child(3) { min-width: 152px; padding-inline: 16px; white-space: nowrap; }
+th:nth-child(4), th:nth-child(5) { min-width: 120px; }
 td { border-top: 1px solid var(--line); }
 tr:hover { background: var(--well); }
 td em { color: var(--muted); }

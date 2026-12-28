@@ -1,0 +1,55 @@
+name: 新增诊断规则 / Suggest a rule
+description: 提交 OpenWrt 或 ImmortalWrt 报错样本请优先使用此表单，只需最小脱敏片段。
+title: "[Rule] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!IMPORTANT]
+        > **Issue 是公开的，请先在本地脱敏，再逐行复查。** 可用 Web 的求助摘要或 CLI 的 `redact`。
+        > 请删去凭据、账号、地址、内部路径和私有仓库信息。不要上传完整日志、整份配置、源码或补丁。
+        > **Public issue.** Redact locally and review every line. Share only the smallest safe excerpt, without personal data, private paths or source code.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 规则类型 / Rule type
+      options:
+        - 编译日志 / Build log
+        - 配置体检 / .config audit
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 构建环境 / Build environment
+      description: 请注明 OpenWrt 或 ImmortalWrt 分支、目标平台和构建方式。
+      placeholder: OpenWrt 24.10 · x86/64 · GitHub Actions
+    validations:
+      required: true
+  - type: textarea
+    id: excerpt
+    attributes:
+      label: 最小脱敏片段 / Minimal redacted excerpt
+      description: 保留第一条有用报错及前后几行，或能复现问题的配置键。请勿粘贴完整文件。
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 当前结果与期望诊断 / Current and expected diagnosis
+      description: 哪一行最能说明原因？如有误报，请附现有规则 ID。
+    validations:
+      required: true
+  - type: textarea
+    id: resolution
+    attributes:
+      label: 已验证的解决办法或反例 / Verified fix or counterexample
+      description: 如果已解决，请简述改动。也欢迎提供不应触发该规则的相似场景。
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 发布前确认 / Before posting
+      options:
+        - label: 我已手动复核脱敏内容，有权公开该片段。I reviewed the redactions and can share this excerpt publicly.
+          required: true
