@@ -45,7 +45,7 @@
 3. **`src/redactor.ts`**：日志与求助摘要脱敏引擎（用于 `--redact` 和发帖分享）：
    - 纯文本脱敏，返回 `{ text, summary }`（仅使用合成占位格式测试，绝不含真实密钥）；
    - 覆盖场景：
-     - 常见认证凭据模式（Bearer token、Authorization header、`ghp_`/`github_pat_`/`sk-` 前缀样式字符串、URL 中的 `user:pass@host`、常见 `PASSWORD=`/`TOKEN=`/`SECRET=` 赋值）；
+     - 常见认证凭据模式（认证请求头、常见前缀令牌样式、URL 中的用户名密码段、常见密钥/口令环境变量赋值）；
      - 本地敏感路径用户名（`/home/<user>/`、`C:\Users\<user>\`、`/Users/<user>/` → 替换为 `/home/<USER>/` 等）；
      - 私有 IPv4 / 邮箱地址（可选开关，默认对邮箱和明显私密 URL 凭据脱敏，保留常见构建镜像域名如 `github.com` / `downloads.openwrt.org`）。
 
