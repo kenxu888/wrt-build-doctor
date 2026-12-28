@@ -1,0 +1,101 @@
+name: OpenWrt Build Doctor
+description: "诊断 OpenWrt / ImmortalWrt 编译日志、体检和对比 .config。 Diagnose build logs, audit and compare .config files."
+author: wrt-build-doctor contributors
+branding:
+  icon: activity
+  color: blue
+
+# Supply at least one log, an audit file, or the pair of files to compare.
+inputs:
+  log-file:
+    description: "编译日志路径，逗号或换行分隔，取首个存在的文件。 First existing build log in a comma- or newline-separated list."
+    required: false
+  allow-missing-log:
+    description: "找不到任何候选日志时跳过诊断并继续配置检查。 Skip diagnosis and continue configuration checks if no candidate log exists."
+    required: false
+    default: "false"
+  config-file:
+    description: "要体检的 .config 路径。 Path to the .config file to audit."
+    required: false
+  before-config:
+    description: "对比前的 .config 路径，需搭配 after-config。 Baseline .config path, paired with after-config."
+    required: false
+  after-config:
+    description: "对比后的 .config 路径，需搭配 before-config。 New .config path, paired with before-config."
+    required: false
+  locale:
+    description: "报告语言。 Report language (zh-CN or en-US)."
+    required: false
+    default: "zh-CN"
+  redact:
+    description: "对日志和配置报告脱敏。 Redact sensitive data in log and configuration reports."
+    required: false
+    default: "true"
+  context-lines:
+    description: "命中行前后各保留的行数。 Number of surrounding log lines on each side (0 or more)."
+    required: false
+    default: "3"
+  max-matches:
+    description: "最多保留的诊断项数，留空不限。 Maximum issues to keep (at least 1, unlimited if omitted)."
+    required: false
+  include-context:
+    description: "在报告和求助摘要中包含日志片段。 Include log excerpts in the report and forum summary."
+    required: false
+    default: "true"
+  forum-summary:
+    description: "附带可折叠的脱敏求助摘要。 Append a collapsible, always-redacted forum summary for a build log."
+    required: false
+    default: "true"
+  diff-categories:
+    description: "逗号分隔的对比分类，留空包含全部。 Comma-separated categories (target, luci, kmod, package, kernel, toolchain, image, feed, other)."
+    required: false
+  diff-max-items:
+    description: "最多显示的变更明细行数，不影响判定。 Maximum change rows to display (0 or more), without affecting change detection."
+    required: false
+    default: "50"
+  write-summary:
+    description: "追加报告到作业摘要，超过 900 KiB 时截断。 Append to the job summary with a 900 KiB limit."
+    required: false
+    default: "true"
+  annotate:
+    description: "输出错误和警告注释。 Emit error and warning annotations."
+    required: false
+    default: "true"
+  output-file:
+    description: "完整 Markdown 报告保存路径，自动创建父目录。 Save the full Markdown report, creating parent directories as needed."
+    required: false
+  fail-on-error:
+    description: "日志诊断为构建失败时使步骤失败。 Fail the step when the build log indicates failure."
+    required: false
+    default: "false"
+  fail-on-config-change:
+    description: "所选分类有变更时使步骤失败。 Fail the step on changes in the selected categories."
+    required: false
+    default: "false"
+  min-audit-score:
+    description: "体检分数低于此值则步骤失败，留空不限制。 Minimum passing audit score (0–100, disabled if omitted)."
+    required: false
+
+outputs:
+  status:
+    description: "日志诊断状态。 Build status (failed, succeeded, unknown, or skipped without a log)."
+  primary_rule_id:
+    description: "首要诊断规则标识。 Primary diagnostic rule ID, empty if absent."
+  primary_title:
+    description: "首要诊断标题。 Localized primary issue title, empty if absent."
+  failed_packages:
+    description: "失败软件包路径的 JSON 数组。 JSON array of unique failed package paths."
+  audit_score:
+    description: "配置体检分数。 Audit score (0–100), empty if skipped."
+  config_has_changes:
+    description: "所选分类是否有变更。 Whether the filtered diff has changes (true or false), empty if skipped."
+  report_markdown:
+    description: "完整 Markdown 报告。 Combined Markdown report."
+  forum_markdown:
+    description: "已脱敏的社区求助摘要。 Redacted forum Markdown, empty when disabled or no log was supplied."
+  output_file:
+    description: "已保存的报告路径。 Report path as supplied in output-file, empty if omitted."
+
+runs:
+  using: "node20"
+  main: "packages/action/dist/action.cjs"
