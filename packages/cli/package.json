@@ -1,0 +1,26 @@
+{
+  "name": "@wrt-build-doctor/cli",
+  "version": "0.1.0",
+  "description": "CLI for OpenWrt / ImmortalWrt build log diagnosis, .config diff, audit, and log redaction",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "wrt-build-doctor": "./dist/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@wrt-build-doctor/core": "0.1.0"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run --configLoader native"
+  }
+}
