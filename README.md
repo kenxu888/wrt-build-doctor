@@ -5,6 +5,7 @@
 [![MIT](https://img.shields.io/badge/license-MIT-176647)](./LICENSE)
 [![Zero Runtime Dependencies](https://img.shields.io/badge/Zero_Runtime_Dependencies-2256cf)](./packages/core/package.json)
 [![Tests](https://img.shields.io/badge/Tests-Node_20_%2F_22-46566f)](./.github/workflows/ci.yml)
+[![LINUX DO](https://img.shields.io/badge/Community-LINUX%20DO-0f172a.svg)](https://linux.do)
 
 从 OpenWrt / ImmortalWrt 编译日志中定位可能的失败原因，在刷机前体检和对比 `.config`，在求助前生成脱敏摘要。
 
@@ -242,6 +243,8 @@ Diff 分类可选 `target`、`luci`、`kmod`、`package`、`kernel`、`toolchain
 
 欢迎通过[新规则表单](./.github/ISSUE_TEMPLATE/new-rule.yml)补充漏报或误报。开发流程见[贡献指南](./CONTRIBUTING.md)。项目采用 [MIT 许可](./LICENSE)。
 
-## 友情链接
+## 社区与友情链接
 
-- [LINUX DO](https://linux.do/) — 新的理想型社区，欢迎来交流 OpenWrt / ImmortalWrt 折腾经验与开源工具。
+- [LINUX DO](https://linux.do) — 真诚、友善、团结、专业，共建你我引以为荣之社区（欢迎来 L 站交流 OpenWrt / ImmortalWrt 云编译排错与调优经验）
+
+> 本项目认可并支持 [LINUX DO](https://linux.do/) 社区的开源分享精神，感谢社区为开发者提供技术交流与开源项目展示平台。

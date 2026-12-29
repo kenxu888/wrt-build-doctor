@@ -5,6 +5,7 @@
 [![MIT](https://img.shields.io/badge/license-MIT-176647)](./LICENSE)
 [![Zero Runtime Dependencies](https://img.shields.io/badge/Zero_Runtime_Dependencies-2256cf)](./packages/core/package.json)
 [![Tests](https://img.shields.io/badge/Tests-Node_20_%2F_22-46566f)](./.github/workflows/ci.yml)
+[![LINUX DO](https://img.shields.io/badge/Community-LINUX%20DO-0f172a.svg)](https://linux.do)
 
 Find likely causes in OpenWrt and ImmortalWrt build logs, audit and compare `.config` files before flashing, and prepare a redacted summary when you need help.
 
@@ -242,6 +243,8 @@ Start at 100 and subtract 20 per `error` and 10 per `warning`, with a floor of 0
 
 Report missed cases and false positives through the [rule form](./.github/ISSUE_TEMPLATE/new-rule.yml). See the [contributing guide](./CONTRIBUTING.md) for development steps. Released under the [MIT License](./LICENSE).
 
-## Friendly Links
+## Community & Friendly Links
 
-- [LINUX DO](https://linux.do/) — Developer and tech enthusiast community.
+- [LINUX DO](https://linux.do) — Sincere, friendly, united, and professional developer community (welcome to discuss OpenWrt / ImmortalWrt cloud build diagnostics and share feedback).
+
+> This project recognizes and supports the open-source sharing spirit of the [LINUX DO](https://linux.do/) community.
