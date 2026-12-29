@@ -33,7 +33,7 @@ image is too big
 ```yaml
 - name: Diagnose OpenWrt build
   if: ${{ !cancelled() }}
-  uses: kenxu888/wrt-build-doctor@main
+  uses: kenxu888/wrt-build-doctor@v0.1.0
   with:
     log-file: build.log
     allow-missing-log: "true"

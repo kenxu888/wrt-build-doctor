@@ -39,7 +39,8 @@ const zh = {
     target: "目标", image: "镜像", luci: "LuCI", kmod: "内核模块", package: "软件包",
     kernel: "内核", toolchain: "工具链", feed: "软件源", other: "其他"
   } satisfies Record<ConfigCategory, string>,
-  expand: "展开全部", showing: "已显示", matches: "匹配", noMatch: "没有匹配的结果。", same: "两份配置没有差异。"
+  expand: "展开全部", showing: "已显示", matches: "匹配", noMatch: "没有匹配的结果。", same: "两份配置没有差异。",
+  footerRepo: "GitHub 仓库", footerLinks: "友情链接", linuxDo: "LINUX DO"
 };
 
 const en: typeof zh = {
@@ -81,7 +82,8 @@ const en: typeof zh = {
     target: "Target", image: "Image", luci: "LuCI", kmod: "Kernel module", package: "Package",
     kernel: "Kernel", toolchain: "Toolchain", feed: "Feed", other: "Other"
   },
-  expand: "Show all", showing: "Showing", matches: "Matches", noMatch: "No matching results.", same: "No differences found."
+  expand: "Show all", showing: "Showing", matches: "Matches", noMatch: "No matching results.", same: "No differences found.",
+  footerRepo: "GitHub Repository", footerLinks: "Friendly Links", linuxDo: "LINUX DO"
 };
 
 export type Messages = typeof zh;

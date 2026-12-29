@@ -302,6 +302,26 @@ th:nth-child(4), th:nth-child(5) { min-width: 120px; }
 td { border-top: 1px solid var(--line); }
 tr:hover { background: var(--well); }
 td em { color: var(--muted); }
+.site-footer {
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+  padding-block: 16px 24px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.site-footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+}
+.site-footer a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+.site-footer a:hover { text-decoration: underline; }
 #toast:not(:empty) {
   position: fixed;
   inset: auto auto 24px 50%;

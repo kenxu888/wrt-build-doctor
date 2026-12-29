@@ -21,6 +21,20 @@ When the last line says `make: *** ... Error 2`, look for the evidence above it.
 
 All four interfaces share the same rules and have zero third-party runtime dependencies.
 
+## Screenshots
+
+### 1. Build Log Doctor (skip cascading `Error 2` noise and highlight the first root cause)
+
+![Build Log Doctor screenshot](./docs/assets/screenshot-log.png)
+
+### 2. `.config` Audit (health score, target summary, package search and conflict checks)
+
+![Config Audit screenshot](./docs/assets/screenshot-audit.png)
+
+### 3. `.config` Diff (target change alert, package delta summary and category filters)
+
+![Config Diff screenshot](./docs/assets/screenshot-diff.png)
+
 ## Quick start
 
 ### 1. Try the site or preview it offline
@@ -41,7 +55,7 @@ Visit the [local preview](http://127.0.0.1:4173/#log) or open the built `apps/we
 
 ### 2. Add one GitHub Action
 
-In an existing build job, add `uses: kenxu888/wrt-build-doctor@main` after compilation and supply inputs under `with`. The bundled Action needs no npm installation in the firmware job. Pin a reviewed commit for production.
+In an existing build job, add `uses: kenxu888/wrt-build-doctor@v0.1.0` after compilation and supply inputs under `with`. The bundled Action needs no npm installation in the firmware job. Pin a release tag or reviewed commit for production.
 
 This complete workflow assumes a `firmware.config` for OpenWrt 24.10 at the repository root. Save it as `.github/workflows/firmware.yml` and run it manually. It compares your original configuration with the result of `make defconfig` and sends compiler output to a local file. If compilation fails, the diagnostic step still runs when the config exists and the job has not been cancelled. The build failure is preserved.
 
@@ -83,7 +97,7 @@ jobs:
       - name: Diagnose, audit and compare
         id: doctor
         if: ${{ !cancelled() && hashFiles('openwrt/.config') != '' }}
-        uses: kenxu888/wrt-build-doctor@main
+        uses: kenxu888/wrt-build-doctor@v0.1.0
         with:
           log-file: build.log
           allow-missing-log: "true"
@@ -227,3 +241,7 @@ Start at 100 and subtract 20 per `error` and 10 per `warning`, with a floor of 0
 - Redaction recognizes common credential formats, email addresses, private IPs and some usernames. Custom fields, internal addresses and paths can still slip through. Review every line, hide context if needed and share only the smallest useful excerpt.
 
 Report missed cases and false positives through the [rule form](./.github/ISSUE_TEMPLATE/new-rule.yml). See the [contributing guide](./CONTRIBUTING.md) for development steps. Released under the [MIT License](./LICENSE).
+
+## Friendly Links
+
+- [LINUX DO](https://linux.do/) — Developer and tech enthusiast community.

@@ -21,6 +21,20 @@
 
 四个入口共用同一套规则，无第三方运行时依赖。
 
+## 效果预览
+
+### 1. 编译日志诊断（自动跳过递归 `Error 2` 噪声，定位首处根因）
+
+![编译日志诊断效果](./docs/assets/screenshot-log.png)
+
+### 2. `.config` 健康体检（健康分、平台摘要、包分组搜索与冲突检查）
+
+![.config 健康体检效果](./docs/assets/screenshot-audit.png)
+
+### 3. `.config` 双文件对比（平台变化警示、软件包变化汇总与分类筛选）
+
+![.config 双文件对比效果](./docs/assets/screenshot-diff.png)
+
 ## 快速上手
 
 ### 1. 在线体验或离线预览
@@ -41,7 +55,7 @@ npm run preview -w @wrt-build-doctor/web
 
 ### 2. GitHub Actions 一行接入
 
-已有云编译任务可直接在编译步骤后加 `uses: kenxu888/wrt-build-doctor@main`，用 `with` 指定输入。Action 已打包，无需在固件任务里安装 npm 依赖。生产环境建议固定到审核过的提交。
+已有云编译任务可直接在编译步骤后加 `uses: kenxu888/wrt-build-doctor@v0.1.0`，用 `with` 指定输入。Action 已打包，无需在固件任务里安装 npm 依赖。生产环境建议固定到发行标签或审核过的提交。
 
 以下完整示例假设你的仓库根目录有一份适用于 OpenWrt 24.10 的 `firmware.config`。保存为 `.github/workflows/firmware.yml` 并手动触发。它比较原始配置和 `make defconfig` 展开后的结果，构建日志只写到文件。即使编译失败，只要配置已生成且任务未取消，诊断步骤仍会运行，原有失败状态会保留。
 
@@ -83,7 +97,7 @@ jobs:
       - name: Diagnose, audit and compare
         id: doctor
         if: ${{ !cancelled() && hashFiles('openwrt/.config') != '' }}
-        uses: kenxu888/wrt-build-doctor@main
+        uses: kenxu888/wrt-build-doctor@v0.1.0
         with:
           log-file: build.log
           allow-missing-log: "true"
@@ -227,3 +241,7 @@ Diff 分类可选 `target`、`luci`、`kmod`、`package`、`kernel`、`toolchain
 - 脱敏能识别常见凭据格式、邮箱、私有 IP 和部分用户名，仍可能漏掉自定义字段、内网地址和路径。分享前请逐行检查，必要时隐藏上下文，只公开最小片段。
 
 欢迎通过[新规则表单](./.github/ISSUE_TEMPLATE/new-rule.yml)补充漏报或误报。开发流程见[贡献指南](./CONTRIBUTING.md)。项目采用 [MIT 许可](./LICENSE)。
+
+## 友情链接
+
+- [LINUX DO](https://linux.do/) — 新的理想型社区，欢迎来交流 OpenWrt / ImmortalWrt 折腾经验与开源工具。

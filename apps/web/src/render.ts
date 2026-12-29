@@ -114,6 +114,10 @@ export function renderShell({ tab, locale, theme, redact, context, includeUnsetT
       </section>
     </div>
   </main>
+  <footer class="site-footer"><div class="container">
+    <span>MIT · <a href="https://github.com/kenxu888/wrt-build-doctor" target="_blank" rel="noopener noreferrer">${t.footerRepo}</a></span>
+    <span class="friend-links">${t.footerLinks}${locale === "zh-CN" ? "：" : ": "}<a href="https://linux.do/" target="_blank" rel="noopener noreferrer">${t.linuxDo}</a></span>
+  </div></footer>
   <div id="toast" role="status"></div>
   <dialog><div class="row"><label for="manual">${t.manual}</label>${button("close", t.close)}</div>
     <textarea id="manual" readonly spellcheck="false"></textarea>
